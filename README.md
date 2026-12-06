@@ -58,7 +58,7 @@ using a four-digit Claim PIN.
 python -m uvicorn main:app --host 0.0.0.0 --port 8000
 
 Open:
-http://127.0.0.1:8000/login
+https://papersout.alwaysdata.net/login
 
 ## Automated Testing
 python -m unittest discover -v

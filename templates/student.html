@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | PAPER'S OUT</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/student.css">
+
+    <script src="/static/js/student.js" defer></script>
+    <link rel="icon" href="/static/images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/polish.css?v=2">
+</head>
+
+<body>
+
+<div id="student-app" hidden>
+
+    <header class="topbar">
+
+        <a href="/student" class="brand">
+            <img class="brand-mark" src="/static/images/logo.svg" alt="">
+            PAPER'S OUT
+        </a>
+
+        <nav class="navigation">
+            <button data-page="home" class="nav-button active"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7zM18 11h1"/></svg><span>Print</span></button>
+            <button data-page="track" class="nav-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Track</span></button>
+            <button data-page="history" class="nav-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7M3 5v7h7M12 7v5l4 2"/></svg><span>History</span></button>
+            <button data-page="payments" class="nav-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span>Payments</span></button>
+        </nav>
+
+        <div class="profile">
+            <span id="profile-name"></span>
+            <button id="logout-button" class="secondary-button">
+                Log out
+            </button>
+        </div>
+
+    </header>
+
+    <main class="portal-container">
+
+        <div id="notice" class="form-message" role="alert" hidden></div>
+
+        <!-- HOME DASHBOARD -->
+
+        <section id="page-home" class="page">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Welcome back, <span id="welcome-name"></span>!</h1>
+                    <p>Start a new print, or check on an order in progress.</p>
+                </div>
+
+                <div class="pip-card">
+                    <img src="/static/images/pip-welcome.svg" alt="Pip">
+                    <div>
+                        <strong>Hi, I'm Pip.</strong>
+                        <p>Ready when you are. Let's print!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="panel upload-panel">
+
+                    <h2>Ready to print?</h2>
+
+                    <p>Upload a PDF and we'll handle the rest.</p>
+
+                    <div id="drop-zone" class="drop-zone">
+
+                        <div class="upload-symbol"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div><h3>Upload your PDF</h3>
+                        <p>or</p>
+
+                        <button id="choose-file" class="action-button">
+                            Choose PDF
+                        </button>
+
+                        <input type="file" id="pdf-file"
+                               accept=".pdf,application/pdf" hidden>
+
+                        <small>PDF · up to 20 MB</small>
+
+                    </div>
+
+                    <div id="file-confirmation" class="file-confirmation" hidden>
+
+                        <strong id="selected-filename"></strong>
+                        <p id="selected-filesize"></p>
+
+                        <div class="button-row">
+                            <button id="confirm-upload" class="action-button">
+                                Confirm upload
+                            </button>
+                            <button id="cancel-upload" class="secondary-button">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <aside class="dashboard-side">
+
+                    <article class="panel">
+                        <p class="eyebrow">Active order</p>
+                        <div id="active-preview">Loading orders...</div>
+                    </article>
+
+                    <div class="shortcut-grid">
+
+                        <button class="shortcut dark-shortcut"
+                                data-page="payments">
+                            <small>Outstanding payments</small>
+                            <strong id="amount-due">₱0.00</strong>
+                        </button>
+
+                        <button class="shortcut peach-shortcut"
+                                data-page="history">
+                            <small>Order history</small>
+                            <strong>View orders →</strong>
+                        </button>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <h2 class="section-title">How it works</h2>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <span class="step-number">1</span>
+                    <h3>Upload</h3>
+                    <p>Select your PDF document.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">2</span>
+                    <h3>Choose &amp; Pay</h3>
+                    <p>Customize your print and select a payment method.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">3</span>
+                    <h3>Pick up</h3>
+                    <p>Show your 4-digit Claim PIN when your order is ready.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRINT CUSTOMIZATION -->
+
+        <section id="page-customize" class="page" hidden>
+
+            <button class="back-button" data-page="home">← Back</button>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Customize your print</h1>
+                    <p>Choose your printing preferences.</p>
+                </div>
+            </div>
+
+            <div class="checkout-grid">
+
+                <article class="panel">
+
+                    <div class="document-card">
+                        <strong id="document-name"></strong>
+                        <p id="document-pages"></p>
+                    </div>
+
+                    <form id="print-form">
+
+                        <h3>Print type</h3>
+
+                        <div class="option-grid">
+
+                            <label class="option-card">
+                                <input type="radio" name="job_type"
+                                       value="Standard" checked>
+                                <strong>Regular</strong>
+                                <small>Standard printing queue</small>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="job_type"
+                                       value="Rush">
+                                <strong>Express Priority</strong>
+                                <small>+ ₱10.00 per order</small>
+                            </label>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paper-size">Paper size</label>
+                            <select id="paper-size" class="form-control">
+                                <option value="A4">A4</option>
+                                <option value="Letter">Letter (Short)</option>
+                                <option value="Legal">Legal (Long)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="print-color">Color mode</label>
+                            <select id="print-color" class="form-control">
+                                <option value="false">Black &amp; White</option>
+                                <option value="true">Colored</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="page-range">Pages to print</label>
+
+                            <input type="text" id="page-range"
+                                   class="form-control"
+                                   value="all" maxlength="255" required>
+
+                            <small class="form-hint">
+                                Enter all or selected pages, e.g. 1-5,8,10.
+                            </small>
+
+                        </div>
+
+                        <p class="muted">Single-sided document printing only.</p>
+
+                        <button type="submit" class="primary-button">
+                            Calculate price
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <aside class="panel order-summary">
+
+                    <h2>Order summary</h2>
+
+                    <div class="summary-line">
+                        <span>Selected pages</span>
+                        <strong id="quote-pages">—</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Price per page</span>
+                        <strong id="quote-rate">—</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="quote-subtotal">—</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Express fee</span>
+                        <strong id="quote-express">—</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total amount</span>
+                        <strong id="quote-total">—</strong>
+                    </div>
+
+                    <button id="continue-payment"
+                            class="primary-button" disabled>
+                        Continue to payment →
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT METHOD -->
+
+        <section id="page-checkout" class="page" hidden>
+
+            <button class="back-button" data-page="customize">← Back</button>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Payment</h1>
+                    <p>Choose how you would like to pay.</p>
+                </div>
+            </div>
+
+            <div class="checkout-grid">
+
+                <article class="panel">
+
+                    <form id="checkout-form">
+
+                        <h2>Payment method</h2>
+
+                        <label class="option-card payment-option">
+                            <input type="radio" name="payment_method"
+                                   value="GCash" checked>
+                            <strong>GCash</strong>
+                            <small>
+                                Submit a receipt for manual payment verification.
+                            </small>
+                        </label>
+
+                        <label class="option-card payment-option">
+                            <input type="radio" name="payment_method"
+                                   value="Cash">
+                            <strong>Cash on Pickup</strong>
+                            <small>
+                                Pay at the counter before your order enters
+                                the printing queue.
+                            </small>
+                        </label>
+
+                        <div class="info-box">
+                            Your unique 4-digit Claim PIN will be generated
+                            after confirming your payment method.
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Confirm order
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <aside class="panel order-summary">
+
+                    <h2>Amount due</h2>
+                    <strong class="large-amount" id="checkout-total">₱0.00</strong>
+
+                    <p id="checkout-description"></p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDER CONFIRMATION -->
+
+        <section id="page-confirmation" class="page" hidden>
+
+            <article class="panel confirmation-panel">
+
+                <img class="success-pip" src="/static/images/pip-happy.svg" alt="Happy Pip">
+
+                <h1>Order created!</h1>
+
+                <p>Keep your Claim PIN for payment and pickup.</p>
+
+                <div class="pin-card">
+                    <small>YOUR CLAIM PIN</small>
+                    <strong id="generated-pin">----</strong>
+                </div>
+
+                <p id="confirmation-amount"></p>
+                <p id="confirmation-instructions"></p>
+
+                <div id="receipt-section" hidden>
+
+                    <div class="info-box">
+                        GCash demo mode. No real payment QR code
+                        has been configured yet.
+                        Use a sample receipt for testing only.
+                    </div>
+
+                    <form id="receipt-form">
+
+                        <div class="form-group">
+
+                            <label for="receipt-file">Upload receipt</label>
+
+                            <input type="file" id="receipt-file"
+                                   class="form-control"
+                                   accept="image/jpeg,image/png" required>
+
+                            <small class="form-hint">
+                                JPEG or PNG · maximum 5 MB
+                            </small>
+
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Submit receipt
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <button class="secondary-button full-width"
+                        data-page="track">
+                    Track my order →
+                </button>
+
+            </article>
+
+        </section>
+
+
+        <!-- TRACK ORDERS -->
+
+        <section id="page-track" class="page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Track orders</h1>
+                    <p>Check your print requests in real time when refreshed.</p>
+                </div>
+
+                <button class="secondary-button" id="refresh-track">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="queue-summary panel">
+
+                <div>
+                    <small>Waiting orders</small>
+                    <strong id="waiting-orders">0</strong>
+                </div>
+
+                <div>
+                    <small>Currently printing</small>
+                    <strong id="printing-orders">0</strong>
+                </div>
+
+                <div>
+                    <small>Waiting express</small>
+                    <strong id="express-orders">0</strong>
+                </div>
+
+            </div>
+
+            <div id="tracking-list" class="orders-list"></div>
+
+        </section>
+
+
+        <!-- ORDER HISTORY -->
+
+        <section id="page-history" class="page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Order history</h1>
+                    <p>View your completed printing requests.</p>
+                </div>
+
+                <button class="secondary-button" id="refresh-history">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="history-summary">
+
+                <article class="panel">
+                    <small>Completed orders</small>
+                    <strong id="history-count">0</strong>
+                </article>
+
+                <article class="panel">
+                    <small>Total spent on completed orders</small>
+                    <strong id="history-total">₱0.00</strong>
+                </article>
+
+            </div>
+
+            <div id="history-list" class="orders-list"></div>
+
+        </section>
+
+
+        <!-- PAYMENTS -->
+
+        <section id="page-payments" class="page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Payments</h1>
+                    <p>Manage outstanding payments and receipts.</p>
+                </div>
+
+                <button class="secondary-button" id="refresh-payments">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <article class="panel payment-balance">
+                <small>Total outstanding amount</small>
+                <strong id="payment-balance">₱0.00</strong>
+            </article>
+
+            <h2 class="section-title">Transactions</h2>
+
+            <div id="payments-list" class="orders-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="portal-footer">
+        PAPER'S OUT · Less Waiting. More Learning.
+    </footer>
+
+</div>
+
+</body>
+</html>

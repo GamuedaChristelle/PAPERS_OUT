@@ -1,0 +1,674 @@
+
+/* OPERATOR PORTAL */
+
+.operator-layout {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+}
+
+.sidebar .brand {
+    font-size: 17px;
+    margin-bottom: 38px;
+}
+
+.operator-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 8px;
+}
+
+.sidebar-button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar-button span {
+    width: 20px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.sidebar-button:hover {
+    background: var(--peach);
+}
+
+.sidebar-button.active {
+    background: var(--terracotta);
+    color: white;
+}
+
+.sidebar-bottom {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 32px;
+}
+
+.sidebar-bottom strong {
+    overflow-wrap: anywhere;
+}
+
+.sidebar-bottom small {
+    color: var(--muted);
+}
+
+.sidebar-bottom button {
+    margin-top: 14px;
+}
+
+.operator-main {
+    min-width: 0;
+    padding: 24px 36px;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.operator-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.operator-topbar .button-row {
+    align-items: center;
+}
+
+#current-date {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+
+/* DASHBOARD */
+
+.revenue-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 32px;
+    border-radius: 14px;
+    background: var(--charcoal);
+    color: white;
+    margin-bottom: 24px;
+}
+
+.revenue-banner small {
+    color: #E5DCD6;
+    font-weight: 500;
+}
+
+.revenue-banner strong {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.revenue-banner p {
+    color: #E5DCD6;
+    margin: 0;
+    font-size: 13px;
+}
+
+.banner-icon {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--terracotta);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-card strong {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--terracotta);
+    font-size: 26px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quick-card {
+    text-align: left;
+    background: var(--peach);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 24px;
+    color: var(--charcoal);
+}
+
+.quick-card:hover {
+    border-color: var(--terracotta);
+}
+
+.quick-card strong,
+.quick-card small {
+    display: block;
+}
+
+.quick-card strong {
+    color: var(--terracotta-hover);
+    margin-bottom: 10px;
+}
+
+.quick-card small {
+    color: var(--muted);
+}
+
+
+/* PAYMENT AND CLAIM MANAGEMENT */
+
+.operator-two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.stack {
+    display: grid;
+    gap: 24px;
+}
+
+.operator-order {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.operator-order h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.operator-order p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.operator-order .button-row {
+    margin-top: 18px;
+}
+
+.operator-order .action-button {
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+.operator-order .secondary-button {
+    font-size: 13px;
+}
+
+.danger-button {
+    background: #FDECEC;
+    color: var(--danger);
+    border: 1px solid #EABBBB;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+.danger-button:hover {
+    background: #F8D9D9;
+}
+
+.pin-input {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 12px;
+    padding-left: 26px;
+}
+
+#cash-result {
+    margin-top: 20px;
+}
+
+.claim-details {
+    text-align: left;
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.handover-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.handover-label input {
+    accent-color: var(--terracotta);
+    margin-top: 5px;
+}
+
+
+/* PRINTING QUEUE */
+
+.current-print-panel {
+    border-left: 4px solid var(--terracotta);
+}
+
+.current-print-panel .page-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.current-print-panel .page-heading h2 {
+    margin-bottom: 6px;
+}
+
+.queue-number {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--charcoal);
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.express-chip {
+    background: var(--terracotta);
+    color: white;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.detail-item {
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.detail-item small,
+.detail-item strong {
+    display: block;
+}
+
+.detail-item small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.detail-item strong {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+
+/* TABLES */
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filter-row input {
+    flex: 2;
+    min-width: 180px;
+}
+
+.filter-row select {
+    flex: 1;
+    min-width: 160px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.data-table th {
+    background: var(--background);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+.data-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 14px;
+}
+
+.data-table tbody tr:hover {
+    background: var(--background);
+}
+
+
+/* SALES REPORTS */
+
+.report-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.period-control {
+    display: inline-flex;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.period-button {
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--charcoal);
+    font-weight: 600;
+    padding: 10px 24px;
+}
+
+.period-button.active {
+    background: var(--terracotta);
+    color: white;
+}
+
+#export-report {
+    margin-left: auto;
+}
+
+.report-chart-panel {
+    margin-bottom: 24px;
+}
+
+.chart-row {
+    margin: 18px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.chart-track {
+    height: 20px;
+    background: var(--background);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: var(--terracotta);
+}
+
+.chart-fill.cash {
+    background: var(--charcoal);
+}
+
+
+/* RECEIPT DIALOG */
+
+.receipt-dialog {
+    width: min(600px, calc(100% - 32px));
+    max-height: 90dvh;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    background: white;
+    color: var(--charcoal);
+}
+
+.receipt-dialog::backdrop {
+    background: rgba(54, 54, 54, 0.65);
+}
+
+.dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.dialog-heading h2 {
+    margin: 0;
+}
+
+#receipt-image {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    background: var(--background);
+    border-radius: 10px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1150px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .operator-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .operator-layout {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar.open {
+        display: flex;
+    }
+
+    .sidebar .brand {
+        margin-bottom: 20px;
+    }
+
+    .mobile-menu {
+        display: inline-block;
+    }
+
+    .operator-main {
+        padding: 20px;
+    }
+
+    .operator-topbar {
+        margin-bottom: 24px;
+    }
+
+    .revenue-banner {
+        padding: 24px;
+    }
+
+    .banner-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .page-heading {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .operator-main {
+        padding: 16px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .stat-card small {
+        font-size: 11px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .revenue-banner {
+        padding: 20px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    #current-date {
+        font-size: 11px;
+    }
+
+    #export-report {
+        margin-left: 0;
+    }
+
+}
+
+
+/* Final operator records and confirmation polish */
+#page-records .button-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+#page-records .button-row button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+#page-records .button-row .ui-icon { width:18px; height:18px; flex:none; }
+#records-message { margin:16px 0; }
+#records-results h3 { margin:18px 0 12px; }
+.records-table { min-width:720px; }
+.records-table td { white-space:nowrap; }
+.records-raw { margin-top:18px; border:1px solid var(--border); border-radius:12px; padding:12px 16px; }
+.records-raw summary { cursor:pointer; font-weight:600; }
+#records-output { white-space:pre-wrap; overflow-wrap:anywhere; max-height:360px; overflow:auto; font-size:12px; margin-top:12px; }
+.operator-confirm-dialog { position:fixed; inset:0; margin:auto; width:min(440px, calc(100% - 32px)); max-height:90dvh; overflow:auto; border:1px solid var(--border); border-radius:18px; padding:26px; background:#fff; color:var(--charcoal); box-shadow:0 18px 60px #241a1940; }
+.operator-confirm-dialog::backdrop { background:rgba(54,54,54,.58); backdrop-filter:blur(2px); }
+.confirm-symbol { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:#F3E5DC; color:#A04B2D; margin-bottom:16px; }
+.confirm-symbol svg { width:25px; height:25px; }
+.operator-confirm-dialog h2 { margin:0 0 10px; font-size:22px; }
+.operator-confirm-dialog p { color:var(--muted); line-height:1.6; margin:0 0 24px; }
+.confirm-actions { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+@media(max-width:480px) { #page-records .button-row button { flex:1 1 100%; } .confirm-actions button { flex:1; } }

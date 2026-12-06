@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Operator Portal | PAPER'S OUT</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/student.css">
+    <link rel="stylesheet" href="/static/css/operator.css?v=records2">
+
+    <script src="/static/js/operator.js?v=records2" defer></script>
+    <link rel="icon" href="/static/images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/polish.css?v=2">
+</head>
+
+<body>
+
+<div id="operator-app" class="operator-layout" hidden>
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="/operator" class="brand">
+            <img class="brand-mark" src="/static/images/logo.svg" alt="">
+            PAPER'S OUT
+        </a>
+
+        <div class="operator-label">OPERATOR WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <button data-page="dashboard" class="sidebar-button active">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard
+            </button>
+
+            <button data-page="payments" class="sidebar-button">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg> Payments
+            </button>
+
+            <button data-page="queue" class="sidebar-button">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7zM18 11h1"/></svg> Printing Queue
+            </button>
+
+            <button data-page="claims" class="sidebar-button">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Order Claims
+            </button>
+
+            <button data-page="orders" class="sidebar-button">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg> All Orders
+            </button>
+
+            <button data-page="reports" class="sidebar-button">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16V4"/></svg> Sales Reports
+            </button>
+
+            <button data-page="records" class="sidebar-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/></svg> Print Records &amp; Recovery</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="operator-label">SIGNED IN AS</div>
+
+            <strong id="sidebar-username">Operator</strong>
+
+            <small>Printing Operator</small>
+
+            <button id="logout-button" class="secondary-button">
+                Log out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="operator-main">
+
+        <header class="operator-topbar">
+
+            <div class="button-row">
+
+                <button id="menu-button"
+                        class="secondary-button mobile-menu"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <strong>Operator Portal</strong>
+
+            </div>
+
+            <span id="current-date"></span>
+
+        </header>
+
+        <div id="notice" class="form-message" role="alert" hidden></div>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="page-dashboard" class="operator-page">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your printing shop overview.</p>
+                </div>
+
+                <button class="secondary-button" data-refresh="dashboard">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="revenue-banner">
+
+                <div>
+                    <small>Total recorded revenue</small>
+                    <strong id="dashboard-revenue">₱0.00</strong>
+                    <p>All verified payments</p>
+                </div>
+
+                <div class="banner-icon">₱</div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <small>Total orders</small>
+                    <strong id="stat-total">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Pending verification</small>
+                    <strong id="stat-verification">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Pending cash</small>
+                    <strong id="stat-cash">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Queued orders</small>
+                    <strong id="stat-queued">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Currently printing</small>
+                    <strong id="stat-printing">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Ready for pickup</small>
+                    <strong id="stat-ready">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Completed orders</small>
+                    <strong id="stat-completed">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Registered students</small>
+                    <strong id="stat-students">0</strong>
+                </article>
+
+            </div>
+
+            <h2 class="section-title">Quick actions</h2>
+
+            <div class="quick-actions">
+
+                <button class="quick-card" data-page="payments">
+                    <strong>Verify payments →</strong>
+                    <small>Review GCash and cash transactions.</small>
+                </button>
+
+                <button class="quick-card" data-page="queue">
+                    <strong>Manage queue →</strong>
+                    <small>Process the next printing request.</small>
+                </button>
+
+                <button class="quick-card" data-page="claims">
+                    <strong>Release orders →</strong>
+                    <small>Verify a student's Claim PIN.</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT MANAGEMENT -->
+
+        <section id="page-payments" class="operator-page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Payment management</h1>
+                    <p>Verify payments before orders enter the printing queue.</p>
+                </div>
+
+                <button class="secondary-button" data-refresh="payments">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="operator-two-column">
+
+                <article class="panel">
+
+                    <h2>Pending GCash payments</h2>
+
+                    <p class="muted">
+                        Review the submitted receipt before approving payment.
+                    </p>
+
+                    <div id="gcash-list" class="orders-list"></div>
+
+                </article>
+
+                <div class="stack">
+
+                    <article class="panel">
+
+                        <h2>Confirm cash payment</h2>
+
+                        <p class="muted">
+                            Ask the student to present their 4-digit Claim PIN.
+                        </p>
+
+                        <form id="cash-form">
+
+                            <div class="form-group">
+
+                                <label for="cash-pin">Claim PIN</label>
+
+                                <input type="text"
+                                       id="cash-pin"
+                                       class="form-control pin-input"
+                                       inputmode="numeric"
+                                       pattern="[0-9]{4}"
+                                       maxlength="4"
+                                       placeholder="0000"
+                                       autocomplete="off"
+                                       required>
+
+                            </div>
+
+                            <button type="submit" class="primary-button">
+                                Find cash order
+                            </button>
+
+                        </form>
+
+                        <div id="cash-result" hidden></div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <h2>Pending cash orders</h2>
+
+                        <div id="cash-list" class="orders-list"></div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRINTING QUEUE -->
+
+        <section id="page-queue" class="operator-page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Printing queue</h1>
+                    <p>Express Priority first, followed by Regular orders.</p>
+                </div>
+
+                <button class="secondary-button" data-refresh="queue">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="info-box">
+                Only paid orders enter the active queue.
+                An ongoing print job cannot be interrupted by an Express order.
+            </div>
+
+            <article class="panel current-print-panel">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h2>Current print job</h2>
+                        <p>Download the document and print it manually.</p>
+                    </div>
+
+                    <button id="next-job-button" class="action-button">
+                        Start next order →
+                    </button>
+
+                </div>
+
+                <div id="current-print"></div>
+
+            </article>
+
+            <h2 class="section-title">Waiting queue</h2>
+
+            <div id="queue-list" class="orders-list"></div>
+
+        </section>
+
+
+        <!-- ORDER CLAIMS -->
+
+        <section id="page-claims" class="operator-page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Order claims</h1>
+                    <p>Verify the Claim PIN before releasing printed documents.</p>
+                </div>
+
+            </div>
+
+            <div class="operator-two-column">
+
+                <article class="panel">
+
+                    <h2>Verify Claim PIN</h2>
+
+                    <form id="claim-form">
+
+                        <div class="form-group">
+
+                            <label for="claim-pin">Student's 4-digit PIN</label>
+
+                            <input type="text"
+                                   id="claim-pin"
+                                   class="form-control pin-input"
+                                   inputmode="numeric"
+                                   pattern="[0-9]{4}"
+                                   maxlength="4"
+                                   placeholder="0000"
+                                   autocomplete="off"
+                                   required>
+
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Verify PIN
+                        </button>
+
+                    </form>
+
+                    <div class="info-box">
+                        Only paid orders marked Ready for Pickup
+                        may be released.
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <h2>Claim verification result</h2>
+
+                    <div id="claim-result" class="empty-state">
+                        Enter a Claim PIN to view order details.
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL ORDERS -->
+
+        <section id="page-orders" class="operator-page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>All orders</h1>
+                    <p>View printing requests and transaction records.</p>
+                </div>
+
+                <button class="secondary-button" data-refresh="orders">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="filter-row">
+
+                    <input type="search"
+                           id="order-search"
+                           class="form-control"
+                           placeholder="Search student, service, or status...">
+
+                    <select id="order-filter" class="form-control">
+
+                        <option value="all">All statuses</option>
+                        <option>Awaiting GCash Receipt</option>
+                        <option>Awaiting New Receipt</option>
+                        <option>Pending Verification</option>
+                        <option>Pending Cash</option>
+                        <option>Queued</option>
+                        <option>Printing In Progress</option>
+                        <option>Ready for Pickup</option>
+                        <option>Completed</option>
+
+                    </select>
+
+                </div>
+
+                <p id="orders-count" class="muted"></p>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Service</th>
+                                <th>Pages</th>
+                                <th>Payment</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orders-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- SALES REPORTS -->
+
+        <section id="page-reports" class="operator-page" hidden>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Sales reports</h1>
+                    <p>Monitor printing shop revenue and completed orders.</p>
+                </div>
+
+                <button class="secondary-button" data-refresh="reports">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="report-toolbar">
+
+                <div class="period-control">
+
+                    <button data-period="daily" class="period-button active">
+                        Daily
+                    </button>
+
+                    <button data-period="weekly" class="period-button">
+                        Weekly
+                    </button>
+
+                </div>
+
+                <span id="report-date" class="muted"></span>
+
+                <button id="export-report" class="secondary-button" disabled>
+                    Download CSV
+                </button>
+
+            </div>
+
+            <div class="revenue-banner">
+
+                <div>
+                    <small>Gross revenue</small>
+                    <strong id="report-revenue">₱0.00</strong>
+                    <p>Verified payments within the selected period</p>
+                </div>
+
+                <div class="banner-icon">₱</div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <small>Paid orders</small>
+                    <strong id="report-paid">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>GCash revenue</small>
+                    <strong id="report-gcash">₱0.00</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Cash revenue</small>
+                    <strong id="report-cash">₱0.00</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Express fees</small>
+                    <strong id="report-express">₱0.00</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Ordered pages</small>
+                    <strong id="report-pages">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Colored pages</small>
+                    <strong id="report-colored">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Black &amp; white pages</small>
+                    <strong id="report-bw">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Completed orders</small>
+                    <strong id="report-completed">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Completed pages</small>
+                    <strong id="report-completed-pages">0</strong>
+                </article>
+
+            </div>
+
+            <article class="panel report-chart-panel">
+
+                <h2>Revenue breakdown</h2>
+
+                <div id="revenue-chart"></div>
+
+            </article>
+
+            <article class="panel">
+
+                <h2>Daily sales breakdown</h2>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Paid orders</th>
+                                <th>Revenue</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sales-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <section id="page-records" class="operator-page" hidden>
+            <div class="page-heading"><div><h1>Print Records &amp; Recovery</h1>
+            <p>Save and restore anonymous printing specifications. Live orders are never changed.</p></div></div>
+            <article class="panel">
+                <h2>File management</h2>
+                <p>Save replaces the archive with up to three recent orders. Append adds the latest specification, including repeated snapshots.</p>
+                <div class="button-row" style="flex-wrap:wrap;gap:8px">
+                    <button id="records-save" class="primary-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></svg> Save snapshot</button>
+                    <button id="records-append" class="secondary-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14h7M12.5 10.5v7"/></svg> Append latest</button>
+                    <button id="records-read" class="secondary-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg> Read records</button>
+                    <button id="records-restore" class="primary-button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7M12 7v5l3 2"/></svg> Restore objects</button>
+                </div>
+                <p id="records-message" role="status" class="muted"></p>
+                <div id="records-results" hidden>
+                    <h3>Archive results</h3>
+                    <div class="table-wrapper" tabindex="0" aria-label="Saved print records">
+                        <table class="data-table records-table">
+                            <thead><tr><th scope="col">#</th><th scope="col">Printing type</th><th scope="col">Pages</th><th scope="col">Paper size</th><th scope="col">Color mode</th><th scope="col">Object class</th><th scope="col">Calculated cost</th></tr></thead>
+                            <tbody id="records-table-body"></tbody>
+                        </table>
+                    </div>
+                    <details class="records-raw"><summary>View raw JSON (technical evidence)</summary><pre id="records-output"></pre></details>
+                </div>
+            </article>
+        </section>
+        <footer class="portal-footer">
+            PAPER'S OUT · Operator Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- RECEIPT VIEWER -->
+
+<dialog id="receipt-dialog" class="receipt-dialog">
+
+    <div class="dialog-heading">
+
+        <h2>Payment receipt</h2>
+
+        <button id="close-receipt"
+                class="secondary-button"
+                aria-label="Close receipt">
+            ✕
+        </button>
+
+    </div>
+
+    <p id="receipt-description" class="muted"></p>
+
+    <img id="receipt-image" alt="Submitted GCash receipt">
+
+    <div class="info-box">
+        A receipt image alone is not proof of payment.
+        Check the actual payment transaction before approving.
+    </div>
+
+</dialog>
+
+<dialog id="operator-confirm-dialog" class="operator-confirm-dialog" aria-labelledby="operator-confirm-title" aria-describedby="operator-confirm-message">
+    <div class="confirm-symbol" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
+    <h2 id="operator-confirm-title">Confirm action</h2>
+    <p id="operator-confirm-message"></p>
+    <form method="dialog" class="confirm-actions">
+        <button value="cancel" class="secondary-button" autofocus>Cancel</button>
+        <button value="confirm" class="primary-button">Confirm</button>
+    </form>
+</dialog>
+</body>
+</html>
